@@ -31,19 +31,6 @@ include:
 
 
 
-# Mirror master/main code to GitHub rc-0 branch
-mirror_to_github:
-  stage: mirror
-  image: bitnami/git:latest
-  rules:
-    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
-  script:
-    - git config user.name "GitLab Mirror Bot"
-    - git config user.email "ci-bot@yourdomain.com"
-    - git remote add github "https://x-access-token:${GITHUB_MIRROR_TOKEN}@github.com/rivm-syso/${CI_PROJECT_NAME}.git" 
-    - git push --force github HEAD:refs/heads/rc-0
-
-
 # Define rules for the job
 build_package:
   rules:
