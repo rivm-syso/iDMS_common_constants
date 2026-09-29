@@ -45,7 +45,10 @@ ATTR_DATA_TYPE = '{}data::type'.format(ATTR_SYS_PREFIX)
 ATTR_DATA_STATE = '{}data::state'.format(ATTR_SYS_PREFIX)
 ATTR_USER_DATA_STATE = '{}data::state'.format(ATTR_USR_PREFIX)
 
-ATTR_GROUP_EXTERNAL = '{}group::external'.format(ATTR_SYS_PREFIX)
+ATTR_GROUP_PREFIX = '{}group::'.format(ATTR_SYS_PREFIX)
+ATTR_GROUP_EXTERNAL = '{}external'.format(ATTR_GROUP_PREFIX)
+ATTR_GROUP_CHANGE = "{}change".format(ATTR_GROUP_PREFIX)
+ATTR_GROUP_PROCESS = "{}process".format(ATTR_GROUP_PREFIX)
 
 ATTR_CONSISTENCY_PREFIX = 'sys::consistency::'
 
