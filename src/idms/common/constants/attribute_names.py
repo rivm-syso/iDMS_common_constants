@@ -13,6 +13,7 @@ ATTR_RO = '{}readonly'.format(ATTR_SYS_PREFIX)
 ATTR_FINALIZE = 'sys::finalize'
 
 ATTR_AD_PREFIX = '{}ad::'.format(ATTR_SYS_PREFIX)
+ATTR_AD_SYNC = '{}sync::syncback'.format(ATTR_SYS_PREFIX)
 
 ATTR_ARCHIVE_PREFIX = "{}archive::".format(ATTR_SYS_PREFIX)
 ATTR_ARCHIVE_USR_PREFIX = '{}archive::'.format(ATTR_USR_PREFIX)
@@ -49,6 +50,7 @@ ATTR_GROUP_PREFIX = '{}group::'.format(ATTR_SYS_PREFIX)
 ATTR_GROUP_EXTERNAL = '{}external'.format(ATTR_GROUP_PREFIX)
 ATTR_GROUP_CHANGE = "{}change".format(ATTR_GROUP_PREFIX)
 ATTR_GROUP_PROCESS = "{}process".format(ATTR_GROUP_PREFIX)
+ATTR_GROUP_TYPE = '{}purpose'.format(ATTR_GROUP_PREFIX)
 
 ATTR_CONSISTENCY_PREFIX = 'sys::consistency::'
 
