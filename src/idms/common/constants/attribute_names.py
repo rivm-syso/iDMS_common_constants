@@ -187,6 +187,7 @@ ATTR_UPLOADMETA = 'user::upload::metadata::'
 ATTR_UPLOADMETASCHEMA = 'user::upload::schemafile'
 
 ATTR_DATASETID = 'sys::dataset_id'
+ATTR_DATASET_LEVEL = 'sys::dataset::level'
 ATTR_PROJECTUUID = 'sys::project_uuid'
 ATTR_OBJECTID = '{}object_id'.format(ATTR_SYS_PREFIX)
 ATTR_ENABLE = '{}enable::'.format(ATTR_SYS_PREFIX)
