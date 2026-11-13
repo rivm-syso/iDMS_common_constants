@@ -235,11 +235,15 @@ ATTR_UISCHEMA = 'sys::uischema'
 
 # attributes used for metadata
 PROJECT_ATTRS = ['user::upload::settings::projectID']
+
+ATTR_NAMESPACE = 'user::namespace'
+ATTR_NAMESPACE_URI = f"{ATTR_NAMESPACE}::uri::"
+ATTR_NAMESPACE_SCHEMAPATH = f"{ATTR_NAMESPACE}::schemapath::"
+
 ATTR_SCHEMA_IN_USE = 'user::schema_in_use::'
 ATTR_UPLOAD_PREFIX = 'user::metadata::'
 ATTR_UPLOAD_DEFAULT_PREFIX = 'default_metadata::'
 ATTR_METADATA_PREFIX = 'metadata::'
-AVU2JSON_PREFIX = '0'
 ATTR_PROJECT_SUFFIX = 'project'
 ATTR_DATASET_DEFAULT_SUFFIX = 'dataset_default'
 ATTR_DATASET_UPLOAD_SUFFIX = 'dataset_upload'
