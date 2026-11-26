@@ -240,7 +240,11 @@ PROJECT_ATTRS = ['user::upload::settings::projectID']
 ATTR_NAMESPACE = 'user::namespace'
 ATTR_NAMESPACE_URI = f"{ATTR_NAMESPACE}::uri::"
 ATTR_NAMESPACE_SCHEMAPATH = f"{ATTR_NAMESPACE}::schemapath::"
+ATTR_NAMESPACE_INTENDED_USE = f"{ATTR_NAMESPACE}::intended_use::"
 
+
+# the following prefixes/suffixes are deprecated and are replaced by namespaces
+AVU2JSON_PREFIX = '0'
 ATTR_SCHEMA_IN_USE = 'user::schema_in_use::'
 ATTR_UPLOAD_PREFIX = 'user::metadata::'
 ATTR_UPLOAD_DEFAULT_PREFIX = 'default_metadata::'
