@@ -1,3 +1,5 @@
+import warnings
+
 ATTR_SYS_PREFIX = 'sys::'
 ATTR_USR_PREFIX = 'user::'
 
@@ -184,8 +186,13 @@ ATTR_UPLOADPARENT = f'{ATTR_UPLOAD}::parent'
 ATTR_UPLOADSETTINGS = 'user::upload::settings::'
 ATTR_UPLOADSETTING_COLLECTION = '{}collection'.format(ATTR_UPLOADSETTINGS)
 ATTR_UPLOADSETTING_PROJECTID = '{}projectID'.format(ATTR_UPLOADSETTINGS)
+VALUE_DATA_TYPE_UPLOADED = "uploaded"
+ATTR_IMPORTTIMESTAMP = "import_timestamp"
+
+#### DEPRECATED >v0.0.16
 ATTR_UPLOADMETA = 'user::upload::metadata::'
 ATTR_UPLOADMETASCHEMA = 'user::upload::schemafile'
+####
 
 ATTR_DATASETID = 'sys::dataset_id'
 ATTR_DATASET_LEVEL = 'sys::dataset::level'
@@ -243,16 +250,6 @@ ATTR_NAMESPACE_SCHEMAPATH = f"{ATTR_NAMESPACE}::schemapath::"
 ATTR_NAMESPACE_INTENDED_USE = f"{ATTR_NAMESPACE}::intended_use::"
 
 
-# the following prefixes/suffixes are deprecated and are replaced by namespaces
-AVU2JSON_PREFIX = '0'
-ATTR_SCHEMA_IN_USE = 'user::schema_in_use::'
-ATTR_UPLOAD_PREFIX = 'user::metadata::'
-ATTR_UPLOAD_DEFAULT_PREFIX = 'default_metadata::'
-ATTR_METADATA_PREFIX = 'metadata::'
-ATTR_PROJECT_SUFFIX = 'project'
-ATTR_DATASET_DEFAULT_SUFFIX = 'dataset_default'
-ATTR_DATASET_UPLOAD_SUFFIX = 'dataset_upload'
-ATTR_REFERENCE_SUFFIX = 'reference'
 
 META_SUFFIXLENGTH = 'sys::suffixlength'
 
@@ -261,3 +258,29 @@ ATTR_JOBTABLE_CHANGE = 'sys::jobtable::change'
 ATTR_JOBTABLE_REFRESH = 'sys::jobtable::refresh'
 
 ATTR_SYS_STATE = 'sys::data::state'
+
+
+#### DEPRECATED >v0.0.16
+# the following prefixes/suffixes are deprecated and are replaced by namespaces
+_DEPRECATED_CONSTANTS = {
+        'AVU2JSON_PREFIX' : '0',
+        'ATTR_SCHEMA_IN_USE' : 'user::schema_in_use::',
+        'ATTR_UPLOAD_PREFIX' : 'user::metadata::',
+        'ATTR_UPLOAD_DEFAULT_PREFIX' : 'default_metadata::',
+        'ATTR_METADATA_PREFIX' : 'metadata::',
+        'ATTR_PROJECT_SUFFIX' : 'project',
+        'ATTR_DATASET_DEFAULT_SUFFIX' : 'dataset_default',
+        'ATTR_DATASET_UPLOAD_SUFFIX' : 'dataset_upload',
+        'ATTR_REFERENCE_SUFFIX' : 'reference'
+}
+####
+
+def __getattr__(name: str):
+
+    if name not in _DEPRECATED_CONSTANTS.keys():
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+     
+    warnings.warn( f"{name} is deprecated, will be removed in future versions!", FutureWarning, stacklevel=2 )
+
+    return _DEPRECATED_CONSTANTS[name]
+
