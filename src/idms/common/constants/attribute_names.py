@@ -64,12 +64,24 @@ ARCHIVE_STATUS_MANIFEST_WITHOUT_TAR = 'MANIFEST_WITHOUT_TAR'
 ARCHIVE_STATUS_OBJECTS_MISSING = 'OBJECTS_MISSING'
 ARCHIVE_STATUS_INCONSISTENT_STATE = 'INCONSISTENT STATE'
 
+## Values for ATTR_DATA_STATE
+# Data is valid
 TYPE_VALID = 'valid'
+# Data is the result of a failed operation
 TYPE_INVALID = 'invalid'
+# Dataset is currently being modified
+TYPE_PENDING = 'pending'
+
+## Values for ATTR_DATA_TYPE
+# Data has been moved or copied to other projects
 TYPE_DISTRIBUTED = 'distributed'
+# Dataset does contain run logs, but no actual data
 TYPE_TEMPORARY = 'temporary'
+# Data is a normal dataset
 TYPE_DATA = 'data'
+# Reference dataset
 TYPE_REFERENCE_DATA = 'reference_data'
+# Dataset is empty
 TYPE_EMPTY = 'empty'
 
 ATTR_LOCK = "{}lock::".format(ATTR_SYS_PREFIX)
